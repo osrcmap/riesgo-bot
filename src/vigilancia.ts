@@ -47,7 +47,8 @@ const horaLima = (ms: number) => new Date(ms - 5 * 3600_000).toISOString().slice
 /**
  * Una ronda: consulta cada suscripción, avisa novedades y lleva el estado de la fuente.
  * Si los avisos no se pudieron consultar, no se toca la huella (así la próxima consulta
- * exitosa no confunde "volvió la fuente" con "avisos nuevos").
+ * exitosa no confunde "volvió la fuente" con "avisos nuevos"). Si solo falló una parte (lluvias
+ * o quebradas), se avisa lo nuevo de la otra y se conserva lo ya sabido de la que falló.
  */
 export async function ronda(db: Suscripciones, consultar: Consultar, enviar: Enviar, o: Opciones) {
   const ahora = o.ahora ?? Date.now;
@@ -65,12 +66,10 @@ export async function ronda(db: Suscripciones, consultar: Consultar, enviar: Env
       resumen.fallidas++;
       continue;
     }
-    if (!r.fuentes.avisos.ok || !r.avisos) {
-      resumen.fallidas++;
-      continue;
-    }
-    const actual = huella(r);
+    if (!r.fuentes.avisos.ok || !r.avisos) resumen.fallidas++;
+    if (!r.avisos) continue;
     const anterior: Huella = s.huella ? JSON.parse(s.huella) : {};
+    const actual = r.fuentes.avisos.ok ? huella(r) : { ...anterior, ...huella(r) };
     if (novedades(anterior, actual).length) {
       try {
         await enviar(s.chat_id, T.novedad(s.lat, s.lon, r.mensaje));

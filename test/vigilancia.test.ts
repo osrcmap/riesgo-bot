@@ -78,7 +78,7 @@ describe("ronda", () => {
   test("un aviso de calor naranja no notifica; si llega a rojo, sí", async () => {
     const base = await fx("chosica");
     const rojo = structuredClone(base);
-    for (const d of rojo.avisos?.meteorologicos[0].dias ?? []) if (d.fecha === "2026-10-19") d.nivel = 4;
+    for (const d of rojo.avisos?.meteorologicos?.[0].dias ?? []) if (d.fecha === "2026-10-19") d.nivel = 4;
     const e = entorno([base, rojo]);
     e.db.agregar(1, -11.9437, -76.7036, null, 3);
     const o = { avisoFallaMs: 7_200_000 };
@@ -94,6 +94,23 @@ describe("ronda", () => {
     expect((await ronda(e.db, e.consultar, e.enviar, o)).fallidas).toBe(1);
     expect((await ronda(e.db, e.consultar, e.enviar, o)).notificadas).toBe(0);
     expect(e.enviados).toEqual([]);
+  });
+
+  test("falla solo la lista de avisos: avisa las quebradas nuevas y, al volver, no repite lo ya sabido", async () => {
+    const base = await fx("montero");
+    const conQuebradas = structuredClone(base);
+    if (conQuebradas.avisos) conQuebradas.avisos.quebradas = { numero: 347, anio: 2026, nivel: 4 };
+    const parcial = structuredClone(conQuebradas);
+    if (parcial.avisos) parcial.avisos.meteorologicos = null;
+    parcial.resumen.avisos_de_lluvia = null;
+    parcial.cruces = [];
+    parcial.fuentes.avisos.ok = false;
+    const e = entorno([parcial, parcial, conQuebradas]);
+    e.db.agregar(1, -4.654, -79.8539, JSON.stringify(huella(base)), 3);
+    const o = { avisoFallaMs: 7_200_000 };
+    expect(await ronda(e.db, e.consultar, e.enviar, o)).toMatchObject({ notificadas: 1, fallidas: 1 });
+    expect(await ronda(e.db, e.consultar, e.enviar, o)).toMatchObject({ notificadas: 0, fallidas: 1 });
+    expect(await ronda(e.db, e.consultar, e.enviar, o)).toMatchObject({ notificadas: 0, fallidas: 0 });
   });
 
   test("fuente caída 2 horas: avisa una vez a cada chat; y al restablecerse", async () => {

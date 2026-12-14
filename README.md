@@ -31,6 +31,7 @@ Para dejarlo encendido mientras pruebas, córrelo en una terminal aparte (o con 
 
 - **Consulta:** ubicación compartida, punto del mapa o coordenadas escritas (`-12.0464, -77.0428`). Responde con el `mensaje` de riesgo-punto tal cual: texto plano, igual que serviría para WhatsApp o SMS.
 - **Suscripción** (botón "Avisarme si cambia"): guarda la ubicación con el estado actual como línea base. Cada 30 minutos avisa si aparece o sube de nivel un **aviso de lluvia** o de **activación de quebradas**, si hay un **cruce nuevo** (aviso de lluvia o de quebradas + zona crítica cercana) o si **cualquier aviso llega a nivel rojo**. Los avisos de viento, calor o frío en amarillo o naranja salen en la consulta, pero no generan notificación: en el Perú los huaicos y las inundaciones son el peligro principal, y notificar todo cansa y hace que la gente deje de leer. Si un aviso baja de nivel o termina, no escribe.
+- **Si solo falla una parte del SENAMHI** (la lista de avisos o la página de quebradas), sigue avisando lo nuevo de la otra.
 - **Si el SENAMHI no responde por 2 horas**, avisa una vez a cada suscriptor que no puede vigilar (el silencio no debe parecer "todo bien") y otra vez cuando se restablece.
 - Comandos: `/start`, `/mis_ubicaciones` (con botones para quitar), `/olvidar`, `/privacidad`.
 - En grupos solo responde a ubicaciones y comandos, no a cada mensaje.

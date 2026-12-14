@@ -18,9 +18,12 @@ export const Respuesta = z.looseObject({
   ),
   avisos: z
     .looseObject({
-      meteorologicos: z.array(
-        z.looseObject({ numero: z.number(), anio: z.number(), titulo: z.string(), dias: z.array(Dia) }),
-      ),
+      // null: no se pudieron consultar (la otra parte, quebradas, sí puede venir).
+      meteorologicos: z
+        .array(
+          z.looseObject({ numero: z.number(), anio: z.number(), titulo: z.string(), dias: z.array(Dia) }),
+        )
+        .nullable(),
       quebradas: z.looseObject({ numero: z.number(), anio: z.number(), nivel: z.number() }).nullable(),
     })
     .nullable(),
