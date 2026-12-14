@@ -40,7 +40,7 @@
 
     "@grammyjs/types": ["@grammyjs/types@5.0.0", "", {}, "sha512-iq1Qrq1iPKkB8yAa0qSuIURMZOCuqTY5pWy5gHpCeL1oQ+GPadGhw/cDTVE8waJwuCzacUzuIjRv1sESvk7u7A=="],
 
-    "@osrcmap/avisos-pe": ["@osrcmap/avisos-pe@0.1.1", "", { "bin": { "avisos-pe": "dist/cli.js" } }, "sha512-0bt/os48G4QvKF2HN7FP6DBEd1V/UwYAan85wTNCnMWCpAHKNXDqJKXyX0MeargcrsPHfdYsiqht5TlFP+Orig=="],
+    "@osrcmap/avisos-pe": ["@osrcmap/avisos-pe@0.1.2", "", { "bin": { "avisos-pe": "dist/cli.js" } }, "sha512-lPGhhZBKCGqJ7oK0syHxSH/f6nHa+99tSquFyKytmHIZVTZxkwMPH9voNbMKbjfzaPaWA7pBLaPx5SeIU02fbg=="],
 
     "@osrcmap/peligros-pe": ["@osrcmap/peligros-pe@0.1.3", "", { "bin": { "peligros-pe": "dist/cli.js" } }, "sha512-PBbK8a+Ik490SAkvPOXo6NRHx7yV+PH90fkztoEQI7RUi+ncSQ2mRYLdDNp83SXHr+MLh9LCV181oHQho+IVZg=="],
 
